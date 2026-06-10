@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: curricuforge_mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: curricuforge_backend
+    ports:
+      - '5000:5000'
+    env_file: ./backend/.env
+    depends_on:
+      - mongo
+    volumes:
+      - ./backend/src:/app/src
+
+  frontend:
+    build: ./frontend
+    container_name: curricuforge_frontend
+    ports:
+      - '5173:5173'
+    env_file: ./frontend/.env
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
